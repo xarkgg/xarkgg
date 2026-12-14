@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ec-theme="dark">
 <head>
 <meta charset="utf-8" />
 <link rel="icon" href="assets/avatar-header.png" />
+<link rel="apple-touch-icon" href="assets/avatar-header.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E4E4E4" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0F" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ec" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e0f" />
 <meta name="color-scheme" content="dark light" />
 <script>
-try{var xt=localStorage.getItem("xark-theme")==="light"?"#E4E4E4":"#0B0B0F";if(xt==="#E4E4E4")document.documentElement.setAttribute("data-theme","light");
+try{var lt=localStorage.getItem("xark-theme")==="light";localStorage.setItem("ec.theme",lt?"light":"dark");var xt=lt?"#f4f1ec":"#0e0e0f";document.documentElement.setAttribute("data-ec-theme",lt?"light":"dark");if(lt)document.documentElement.setAttribute("data-theme","light");
 document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",xt)})}catch(e){}
 </script>
 <script>
@@ -33,9 +34,7 @@ if(q==="halloween"||q==="christmas"||q==="none")s=q==="none"?"":q;if(s)document.
 <meta name="twitter:title" content="Manass Kusko (xarkgg) · Smart contract developer" />
 <meta name="twitter:description" content="Smart contracts and on-chain products across EVM and non-EVM chains, plus AI agents and the backends behind them." />
 <meta name="twitter:image" content="https://xarkgg.vercel.app/assets/og/home.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="vendor/eclipse-ui/eclipse.css" />
 <style>
 :root{color-scheme:dark;--acc:#E5E5E7;--ring:rgba(255,255,255,.4);--bg:#0B0B0F;--s1:#15161B;--s2:#1C1D23;--in:#1F2026;--ink:#F2F3F5;--sub:#8A8F98;--sep:rgba(255,255,255,.08);
 --sans:"Inter",system-ui,sans-serif;
@@ -542,8 +541,11 @@ padding:0 max(24px,calc((100% - 1160px)/2))}
 .hire-swap .x-hd,.hire-swap .sheet{transition:none}
 .hire-swap .x-hd{pointer-events:none}
 </style>
+<link rel="stylesheet" href="assets/eclipse-xark.css" />
+<script src="vendor/eclipse-ui/eclipse.js"></script>
+<script defer src="vendor/eclipse-ui/theme-switch.js"></script>
 </head>
-<body>
+<body class="ec-ui">
 <div class="device" id="dev">
   <section class="view" id="chat" aria-label="Chat with xarkgg">
     <header class="top">
@@ -596,7 +598,7 @@ padding:0 max(24px,calc((100% - 1160px)/2))}
       <a class="li" href="https://beaconoffaith.vercel.app/" target="_blank" rel="noopener"><span class="ico x-logo x-logo--w" aria-hidden="true"><img src="assets/logos/beacon-logo.png" alt="" /></span><span class="t"><b>Beacon of Faith Primary School</b><span>Primary</span></span><small>2010–2016</small></a>
     </div></div>
     <div class="sec x-hire" id="pHire"><button type="button" class="x-hire-btn" id="hireBtn">Hire me</button></div>
-    <div class="pfoot"><button type="button" class="x-sw" id="themeSw" role="switch" aria-checked="true" aria-label="Dark mode"><span class="x-sw__track"><span class="x-sw__thumb"><svg class="x-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.7 14.9A8.6 8.6 0 0 1 9.1 3.3a.5.5 0 0 0-.6-.7A9.6 9.6 0 1 0 21.4 15.5a.5.5 0 0 0-.7-.6z"/></svg><svg class="x-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span></button><span>©2026</span></div>
+    <div class="pfoot"><ec-theme-switch id="themeSw"></ec-theme-switch><span>©2026</span></div>
   </section>
 
   <div class="dim" id="dim"></div>
@@ -617,11 +619,11 @@ padding:0 max(24px,calc((100% - 1160px)/2))}
       <a class="card" href="https://ourkeepsake.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="K"><img src="assets/thumbs/app-keepsake.png" alt="Keepsake preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Keepsake</h4><p>A private AI assistant that answers on-device by default</p><div class="cm"><img class="cl" src="assets/logos/keepsake-logo.png" alt="" /><em>Firebase / AI</em><span class="dom">ourkeepsake.vercel.app</span></div></div></a>
       <a class="card" href="https://tendgg.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="T"><img src="https://repository-images.githubusercontent.com/1446991379/e69290c6-671f-49ec-b4d5-0d3758ae00fa" alt="Tend preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Tend</h4><p>A calm personal assistant that chats, remembers and acts</p><div class="cm"><img class="cl" src="assets/logos/tend-logo.png" alt="" /><em>Agents / Assistant</em><span class="dom">tendgg.vercel.app</span></div></div></a>
       <a class="card" href="https://playvoxel.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="V"><img src="https://repository-images.githubusercontent.com/1435026235/8760a6ca-a7db-4bb5-aafc-9e81bc02b490" alt="Voxelized preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Voxelized</h4><p>Turn any link into a QR that grows a voxel object</p><div class="cm"><img class="cl" src="assets/logos/voxelized-logo.png" alt="" /><em>Web / 3D</em><span class="dom">playvoxel.vercel.app</span></div></div></a>
-      <a class="card" href="https://exetazo.xyz" target="_blank" rel="noopener"><figure class="ci" data-i="E"><img src="assets/thumbs/app-exetazo.png" alt="Exetazo preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Exetazo</h4><p>Browser extension that flags risky clauses in legal agreements</p><div class="cm"><img class="cl" src="assets/logos/exetazo-logo.png" alt="" /><em>Web / Legal</em><span class="dom">exetazo.xyz</span></div></div></a>
-      <a class="card" href="https://sherwoodnotes.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="S"><img src="assets/thumbs/app-sherwood.png" alt="Sherwood preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Sherwood</h4><p>Downside protection for tokenized stocks on Robinhood Chain</p><div class="cm"><img class="cl" src="assets/logos/robinhood-green.svg" alt="" /><em>Robinhood / Stocks</em><span class="dom">sherwoodnotes.vercel.app</span></div></div></a>
+      <a class="card" href="https://exetazo.xyz" target="_blank" rel="noopener"><figure class="ci" data-i="E"><img src="https://repository-images.githubusercontent.com/1376358114/a77dae50-f69c-4d6a-97ba-a5315510fdd2" alt="Exetazo preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Exetazo</h4><p>Browser extension that flags risky clauses in legal agreements</p><div class="cm"><img class="cl" src="assets/logos/exetazo-logo.png" alt="" /><em>Web / Legal</em><span class="dom">exetazo.xyz</span></div></div></a>
+      <a class="card" href="https://sherwoodnotes.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="S"><img src="https://repository-images.githubusercontent.com/1362303941/ff6263d8-4040-49df-a20e-a630fedf4893" alt="Sherwood preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Sherwood</h4><p>Downside protection for tokenized stocks on Robinhood Chain</p><div class="cm"><img class="cl" src="assets/logos/robinhood-green.svg" alt="" /><em>Robinhood / Stocks</em><span class="dom">sherwoodnotes.vercel.app</span></div></div></a>
       <a class="card" href="https://trycondition.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="C"><img src="https://repository-images.githubusercontent.com/1352271598/8f656dde-7842-493c-bf4e-61668d25e32f" alt="Condition preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Condition</h4><p>Privacy-preserving parametric insurance on Midnight</p><div class="cm"><img class="cl" src="assets/logos/midnight.png" alt="" /><em>Midnight / Insurance</em><span class="dom">trycondition.vercel.app</span></div></div></a>
       <a class="card" href="https://github.com/xarkgg/handshake" target="_blank" rel="noopener"><figure class="ci" data-i="H"><img src="https://repository-images.githubusercontent.com/1341972765/a4b0f401-a243-4808-b76f-a3e745f03609" alt="Handshake preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Handshake</h4><p>Cross-chain DvP settlement on Creditcoin</p><div class="cm"><img class="cl" src="assets/logos/creditcoin.png" alt="" /><em>Creditcoin / DvP</em><span class="dom">github.com/xarkgg/handshake</span></div></div></a>
-      <a class="card" href="https://legacydemo.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="L"><img src="assets/thumbs/app-legacy.png" alt="Legacy preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Legacy</h4><p>Succession layer for tokenized real-world assets on Monad</p><div class="cm"><img class="cl" src="assets/logos/monad.png" alt="" /><em>Monad / RWA</em><span class="dom">legacydemo.vercel.app</span></div></div></a>
+      <a class="card" href="https://legacydemo.vercel.app" target="_blank" rel="noopener"><figure class="ci" data-i="L"><img src="https://repository-images.githubusercontent.com/1318032669/71ef472e-696d-404b-9489-14d47075da0e" alt="Legacy preview" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err');this.remove()" /></figure><div class="cb"><h4>Legacy</h4><p>Succession layer for tokenized real-world assets on Monad</p><div class="cm"><img class="cl" src="assets/logos/monad.png" alt="" /><em>Monad / RWA</em><span class="dom">legacydemo.vercel.app</span></div></div></a>
     </div>
   </div>
   <div hidden id="tplCert">
@@ -852,15 +854,15 @@ fetch("https://abacus.jasoncameron.dev/hit/xarkgg/portfolio").then(function(r){i
 var vtip=$("vtip"),vt;
 function showTip(){clearTimeout(vt);vtip.classList.add("on");vt=setTimeout(function(){vtip.classList.remove("on")},3500)}
 $("views").addEventListener("click",showTip);
-var root=document.documentElement,sw=$("themeSw"),tt;
+var root=document.documentElement,tt;
 function setTheme(t,anim){
  if(anim&&!reduce){root.classList.add("x-theming");clearTimeout(tt);tt=setTimeout(function(){root.classList.remove("x-theming")},260)}
  if(t==="light")root.setAttribute("data-theme","light");else root.removeAttribute("data-theme");
- sw.setAttribute("aria-checked",t==="light"?"false":"true");
- document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",t==="light"?"#E4E4E4":"#0B0B0F")});
+ root.setAttribute("data-ec-theme",t==="light"?"light":"dark");
+ document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",t==="light"?"#f4f1ec":"#0e0e0f")});
 }
 setTheme(root.getAttribute("data-theme")==="light"?"light":"dark");
-sw.addEventListener("click",function(){var t=root.getAttribute("data-theme")==="light"?"dark":"light";setTheme(t,true);try{localStorage.setItem("xark-theme",t)}catch(_){}});
+document.addEventListener("ec-theme",function(e){var t=e.detail.theme;setTheme(t,false);try{localStorage.setItem("xark-theme",t)}catch(_){}});
 (async function(){busy=true;await wait(400);
  await say("I'm Manass, also known as xarkgg. I build smart contracts and on-chain products across EVM and non-EVM chains, plus AI agents and the backends behind them.");
  await say("Most of my work starts at hackathons and keeps going after. Pick a topic below, or tap my photo for the full profile.");
