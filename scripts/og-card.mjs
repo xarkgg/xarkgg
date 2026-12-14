@@ -12,10 +12,10 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import puppeteer from 'puppeteer-core';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PUPPETEER =
-  '/data/data/com.termux/files/usr/lib/node_modules/puppeteer/lib/puppeteer/puppeteer.js';
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -31,36 +31,54 @@ const URL_LABEL = arg('url', SRC ? SRC.replace(/^https?:\/\//, '') : 'xarkgg.ver
 const DELAY = Number(arg('delay', 1400));
 const THEME = arg('theme', SRC ? 'auto' : 'dark'); // dark | light | auto (follows the page)
 
+// Any installed Chromium works; puppeteer-core does not ship one.
+// Override with --executable <path> or PUPPETEER_EXECUTABLE_PATH.
+const EXECUTABLE = [
+  process.env.PUPPETEER_EXECUTABLE_PATH,
+  arg('executable', ''),
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/data/data/com.termux/files/usr/bin/chromium-browser',
+  '/data/data/com.termux/files/usr/bin/chromium',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+].find((path) => path && existsSync(path));
+if (!EXECUTABLE) throw new Error('No Chromium browser found. Pass --executable <path>.');
+
 // Card chrome per theme. The window furniture has to match the page inside it,
 // otherwise a light page sits in a dark frame and reads as a bug.
 const THEMES = {
   dark: {
-    bg: '#0B0B0F',
-    glow: `radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.055), transparent 62%),
-      radial-gradient(90% 60% at 100% 100%, rgba(77,123,234,.10), transparent 60%)`,
-    window: '#15161B',
-    ring: 'rgba(255,255,255,.09)',
+    bg: '#0e0e0f',
+    glow: `radial-gradient(120% 70% at 12% 0%, rgba(169,204,236,.08), transparent 62%),
+      radial-gradient(90% 60% at 100% 100%, rgba(169,204,236,.06), transparent 60%)`,
+    window: '#1b1a1b',
+    ring: 'rgba(255,255,255,.13)',
     halo: 'rgba(255,255,255,.015)',
     shadow: 'rgba(0,0,0,.85)',
-    chrome: 'linear-gradient(180deg, #1B1C22, #15161B)',
-    chromeLine: 'rgba(255,255,255,.07)',
+    chrome: 'linear-gradient(180deg, #242323, #1b1a1b)',
+    chromeLine: 'rgba(255,255,255,.13)',
     pill: 'rgba(255,255,255,.055)',
-    pillRing: 'rgba(255,255,255,.06)',
-    pillText: '#8A8F98',
+    pillRing: 'rgba(255,255,255,.10)',
+    pillText: '#a09d99',
   },
   light: {
-    bg: '#E4E4E4',
+    bg: '#f4f1ec',
     glow: `radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.75), transparent 62%),
-      radial-gradient(90% 60% at 100% 100%, rgba(2,62,192,.07), transparent 60%)`,
-    window: '#F4F4F4',
-    ring: 'rgba(0,0,0,.10)',
+      radial-gradient(90% 60% at 100% 100%, rgba(47,94,142,.06), transparent 60%)`,
+    window: '#faf8f5',
+    ring: 'rgba(57,37,17,.16)',
     halo: 'rgba(0,0,0,.012)',
-    shadow: 'rgba(0,0,0,.30)',
-    chrome: 'linear-gradient(180deg, #FAFAFA, #F0F0F0)',
-    chromeLine: 'rgba(0,0,0,.08)',
-    pill: 'rgba(0,0,0,.06)',
-    pillRing: 'rgba(0,0,0,.07)',
-    pillText: '#6B6B70',
+    shadow: 'rgba(73,55,33,.30)',
+    chrome: 'linear-gradient(180deg, #fffdfa, #f2ede6)',
+    chromeLine: 'rgba(57,37,17,.16)',
+    pill: 'rgba(57,37,17,.05)',
+    pillRing: 'rgba(57,37,17,.08)',
+    pillText: '#68625d',
   },
 };
 
@@ -212,10 +230,10 @@ function cardHtml(src, shot) {
 }
 
 const { server, origin } = await serve();
-const puppeteer = (await import(PUPPETEER)).default;
 
 const browser = await puppeteer.launch({
-  headless: 'new',
+  executablePath: EXECUTABLE,
+  headless: true,
   // Note: WebGL already works here through SwiftShader/Vulkan. Do NOT pass
   // --use-gl=angle; it yields a context whose renderer is unusable and apps
   // then report "this browser can't run WebGL".
@@ -260,7 +278,13 @@ try {
   const frame = page.frames().find((f) => f !== page.mainFrame());
   if (!SRC) {
     await frame.evaluate((theme) => {
-      if (theme !== 'auto') document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-ec-theme', 'light');
+      } else if (theme === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+        document.documentElement.setAttribute('data-ec-theme', 'dark');
+      }
       const style = document.createElement('style');
       style.textContent = 'html{scrollbar-width:none!important}html::-webkit-scrollbar{display:none!important}';
       document.head.appendChild(style);

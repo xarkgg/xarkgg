@@ -8,5 +8,8 @@
   },
   "dependencies": {
     "@kitlangton/ios-kit": "github:kitlangton/ios-kit"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
   }
 }
