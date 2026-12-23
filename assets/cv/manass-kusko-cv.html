@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manass Kusko — CV</title>
+<style>
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-var.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:block}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-var.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:block}
+@page{size:8.5in 11in;margin:0}
+:root{
+  --ink:#26211e;
+  --soft:#4c4640;
+  --muted:#6b655e;
+  --brand:#2f5e8e;
+  --brand-deep:#244b73;
+  --sky:#a9ccec;
+  --milk:#f3f8fd;
+  --paper:#f4f1ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d7dde4}
+.page{
+  position:relative;width:612pt;height:792pt;overflow:hidden;color:var(--ink);
+  background:linear-gradient(180deg,#f4f8fc 0%,#e7f0f8 40%,#eaf0f3 55%,#f4f1ec 70%,#f1ece2 100%);
+  font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.serif{font-family:"Playfair Display",Georgia,serif}
+
+/* ---------- photo ---------- */
+.photo{position:absolute;left:43pt;top:38pt;width:189pt;height:284pt;display:block}
+
+/* ---------- name ---------- */
+.name{
+  position:absolute;left:262pt;top:33pt;
+  font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:92pt;line-height:.82;
+  letter-spacing:-.018em;color:var(--ink);
+}
+
+/* ---------- contact bar ---------- */
+.contact{
+  position:absolute;left:239pt;top:216pt;width:341pt;height:106pt;border-radius:16pt;
+  background:var(--brand);color:var(--milk);
+  padding:14pt 16pt;display:flex;flex-direction:column;justify-content:space-between;
+}
+.contact .row{display:flex;align-items:center;gap:9pt;font-size:11.6pt;line-height:1.1;white-space:nowrap}
+.contact .ic{width:12.5pt;height:12.5pt;flex:none;display:block;color:var(--sky)}
+.contact .lab{flex:none;width:56pt;font-weight:600;color:#dcebf9;letter-spacing:.01em}
+.contact .val{font-weight:500;color:#fff;letter-spacing:-.005em}
+
+/* ---------- summary box ---------- */
+.summary{
+  position:absolute;left:43pt;top:344pt;width:192pt;height:210pt;border-radius:22pt;
+  background:var(--brand);color:#eff6fc;padding:22pt 20pt 20pt;
+}
+.summary p{font-size:10.9pt;line-height:1.44;font-weight:400;letter-spacing:.002em}
+.summary p b{font-weight:600;color:#fff}
+
+/* ---------- skills ---------- */
+.skills-title{position:absolute;left:67pt;top:566pt;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:17pt;line-height:1;letter-spacing:.005em;color:var(--ink)}
+.skills{position:absolute;top:601pt;list-style:none}
+.skills.c1{left:69pt}
+.skills.c2{left:163pt}
+.skills li{display:flex;align-items:center;gap:7pt;height:30pt;font-size:10.4pt;font-weight:500;color:var(--ink);white-space:nowrap;letter-spacing:-.002em}
+.skills li::before{content:"";width:4pt;height:4pt;border-radius:1pt;background:var(--brand);flex:none}
+
+/* ---------- vertical RESUME ---------- */
+.vresume{
+  position:absolute;left:20pt;top:660.5pt;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;
+  font-family:"Inter",system-ui,sans-serif;font-weight:700;font-size:24pt;line-height:1;letter-spacing:.62em;
+  color:var(--brand);white-space:nowrap;
+}
+
+/* ---------- columns ---------- */
+.col{position:absolute;top:338pt}
+.col-m{left:261pt;width:152pt}
+.col-r{left:436pt;width:144pt}
+.h{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:17pt;line-height:1.05;letter-spacing:.006em;color:var(--ink);margin-bottom:12pt}
+.entry{margin-bottom:9pt}
+.entry:last-child{margin-bottom:0}
+.date{font-size:10.2pt;font-weight:600;line-height:1.25;color:var(--brand);letter-spacing:.015em;margin-bottom:1.5pt}
+h4{font-size:12.2pt;font-weight:600;line-height:1.25;color:var(--ink);letter-spacing:-.012em}
+.org{font-size:10.1pt;font-weight:600;line-height:1.3;color:#3d3832;margin-top:1pt}
+.desc{font-size:9.9pt;line-height:1.36;color:var(--soft);margin-top:2.5pt;letter-spacing:.002em}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:6pt}
+.year{font-size:10.2pt;font-weight:600;color:var(--brand);letter-spacing:.015em;flex:none}
+.sec-edu{margin-top:12pt}
+.edu-org{font-size:10.1pt;font-weight:600;line-height:1.3;color:#3d3832;margin-top:1pt}
+.edu-desc{font-size:9.3pt;line-height:1.34;color:var(--soft);margin-top:1.5pt}
+</style>
+</head>
+<body>
+<div class="page" id="cv">
+
+  <img class="photo" src="cv-photo.png" alt="Manass Kusko" />
+
+  <h1 class="name">Manass<br>Kusko</h1>
+
+  <div class="contact" aria-label="Contact">
+    <div class="row">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+      <span class="lab">Contact</span><span class="val">kuskomanass@gmail.com</span>
+    </div>
+    <div class="row">
+      <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+      <span class="lab">GitHub</span><span class="val">github.com/xarkgg</span>
+    </div>
+    <div class="row">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2s1.3-6.6 3.9-9.2z"/></svg>
+      <span class="lab">Portfolio</span><span class="val">xarkgg.vercel.app</span>
+    </div>
+  </div>
+
+  <div class="summary">
+    <p><b>Software engineer</b> building smart contracts and LLM agents — on-chain finance, insurance, and agents that do the work. Computer Science at the Federal University of Lafia. Certified by Zetaris × SpaceXSI. 800 GitHub contributions in the past year.</p>
+  </div>
+
+  <div class="vresume" aria-hidden="true">RESUME</div>
+
+  <h3 class="skills-title">Skills</h3>
+  <ul class="skills c1">
+    <li>Solidity</li>
+    <li>Rust</li>
+    <li>TypeScript</li>
+    <li>JavaScript</li>
+    <li>Python</li>
+  </ul>
+  <ul class="skills c2">
+    <li>Smart Contracts</li>
+    <li>LLM Agents</li>
+    <li>Backend</li>
+    <li>LLM Evaluation</li>
+    <li>Design</li>
+  </ul>
+
+  <div class="col col-m">
+    <h2 class="h">Projects</h2>
+
+    <div class="entry">
+      <div class="phead"><h4>Exetazo</h4><span class="year">2026</span></div>
+      <p class="desc">Deterministic, evidence-based clause-risk scorer for legal agreements — browser extension and analysis API.</p>
+    </div>
+    <div class="entry">
+      <div class="phead"><h4>Keepsake</h4><span class="year">2026</span></div>
+      <p class="desc">Private AI assistant that answers on-device by default and redacts sensitive text before any cloud request.</p>
+    </div>
+    <div class="entry">
+      <div class="phead"><h4>Sherwood</h4><span class="year">2026</span></div>
+      <p class="desc">Downside protection for tokenized stocks on Robinhood Chain.</p>
+    </div>
+
+    <div class="sec-edu">
+      <h2 class="h">Education</h2>
+      <div class="entry">
+        <p class="date">2024 – Present</p>
+        <h4>BSc Computer Science</h4>
+        <p class="edu-org">Federal University of Lafia</p>
+      </div>
+      <div class="entry">
+        <p class="date">2026</p>
+        <h4>AI Data Harness Solution Developer</h4>
+        <p class="edu-org">Zetaris × SpaceXSI</p>
+        <p class="edu-desc">Certification · ZTR-DHSD-ZK8V4P</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col col-r">
+    <h2 class="h">Experience</h2>
+
+    <div class="entry">
+      <p class="date">Nov 2026 – Present</p>
+      <h4>Software Engineer</h4>
+      <p class="org">Baseline</p>
+      <p class="desc">Reference material, rules and benchmarks for LLM and agent behaviour; build the public site in TypeScript and React.</p>
+    </div>
+    <div class="entry">
+      <p class="date">Dec 2026</p>
+      <h4>Contributing Software Engineer</h4>
+      <p class="org">Handoff</p>
+      <p class="desc">Pi Network app for hiring hosted AI agents — device activation, pairing and Mainnet checkout; 110 tests.</p>
+    </div>
+    <div class="entry">
+      <p class="date">2026 – Present</p>
+      <h4>Independent Software Engineer</h4>
+      <p class="org">Open source</p>
+      <p class="desc">15 public repositories across LLM evaluation, AI agents, developer tools and smart contracts. Python, TypeScript, Rust, Solidity.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

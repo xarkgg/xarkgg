@@ -296,6 +296,8 @@ h1, h2, h3, h4 { font-weight: 550; letter-spacing: -.04em; }
 .sec h3, [data-theme="light"] .sec h3 { color: var(--ec-accent); font: 550 11px/1.45 "EC Inter", system-ui, sans-serif; letter-spacing: .13em; }
 .pfoot, [data-theme="light"] .pfoot { color: var(--ec-muted); font-family: "EC Inter", system-ui, sans-serif; }
 
+.ico.i-cv { --g1: #4a80b3; --g2: #24537f; }
+
 /* ---------- activity ---------- */
 .ght { font: 550 20px/1.2 "EC Inter", system-ui, sans-serif; letter-spacing: -.04em; }
 .ghm, [data-theme="light"] .ghm { color: var(--ec-muted); }
